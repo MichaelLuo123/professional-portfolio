@@ -8,7 +8,7 @@ export type SocialLink = {
 
 export const DATA = {
   name: "Michael Luo",
-  url: "https://your-portfolio-url.com",
+  url: "https://professional-portfolio-25pe.vercel.app/",
   location: "San Diego, CA",
   locationLink: "https://www.google.com/maps/place/San+Diego",
   description:
@@ -92,7 +92,7 @@ export const DATA = {
     },
     {
       name: "Personal Portfolio",
-      href: "https://your-portfolio-url.com",
+      href: "https://professional-portfolio-25pe.vercel.app/",
       description:
         "Modern portfolio website built with Next.js, Tailwind CSS, and Vercel. Showcases projects, resume, and contact information.",
       tech: ["Next.js", "Tailwind CSS", "Vercel"],
