@@ -60,8 +60,6 @@ export default function Page() {
                 altText={work.company}
                 title={work.company}
                 subtitle={work.title}
-                href={work.href}
-                badges={work.badges}
                 period={`${work.start} - ${work.end ?? "Present"}`}
                 description={work.description}
               />
@@ -128,16 +126,26 @@ export default function Page() {
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 max-w-[800px] mx-auto">
             {DATA.projects.map((project, id) => (
               <BlurFade
-                key={project.title}
+                key={project.name}
                 delay={BLUR_FADE_DELAY * 12 + id * 0.05}
               >
-                <ProjectCard
-                  href={project.href}
-                  key={project.name}
-                  title={project.name}
-                  description={project.description}
-                  tags={project.tech}
-                />
+                {project.href ? (
+                  <Link href={project.href} target="_blank" rel="noopener noreferrer">
+                    <ProjectCard
+                      title={project.name}
+                      description={project.description}
+                      dates={project.dates}
+                      tags={project.tech}
+                    />
+                  </Link>
+                ) : (
+                  <ProjectCard
+                    title={project.name}
+                    description={project.description}
+                    dates={project.dates}
+                    tags={project.tech}
+                  />
+                )}
               </BlurFade>
             ))}
           </div>
@@ -177,8 +185,6 @@ export default function Page() {
                     description={project.description}
                     location={project.location}
                     dates={project.dates}
-                    image={project.image}
-                    links={project.links}
                   />
                 </BlurFade>
               ))}

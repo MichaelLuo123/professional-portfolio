@@ -72,7 +72,6 @@ export const DATA = {
       description:
         "Led a competitively funded research project (HDSI Scholarship) on emotional perception in AI-generated speech. Developed feature extraction pipelines (Librosa, pyAudioAnalysis) to quantify pitch, tone, and spectral cues. Trained classifiers to predict emotional tone with high F1 scores; contributed to ethical voice assistant design. Presented findings to 100+ attendees at HDSI Showcase; integrated feedback for future system iterations.",
     },
-    
   ],
   projects: [
     {
@@ -107,7 +106,6 @@ export const DATA = {
       tech: ["JavaScript", "HTML", "CSS", "D3.js", "Pandas"],
       dates: "2023",
     },
-    
   ],
   hackathons: [
     {
