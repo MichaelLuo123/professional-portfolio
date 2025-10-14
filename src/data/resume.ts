@@ -110,7 +110,7 @@ export const DATA = {
   hackathons: [
     {
       title: "LelandHacks 2022",
-      dates: "2025",
+      dates: "2022",
       location: "San Jose, CA",
       description:
         "Built a 2D platformer game with custom sprites and levels that won Best Beginner Project. Designed engaging mechanics, created unique levels, and implemented interactive player controls, earning recognition for creativity and execution,"
