@@ -75,8 +75,8 @@ export const DATA = {
   ],
   projects: [
     {
-      name: "NBA Akinator Clone",
-      href: "https://github.com/YihsuanKuo/DSC-Wizzrad",
+      name: "NBA Akinator Clone and Draft Assistant",
+      href: "https://nba-akinator-clone.vercel.app/",
       description:
         "A web app that identifies NBA players using 20-questions logic, custom classifiers, and real-time data ingestion. Built with React, Node.js, and Python backend.",
       tech: ["React", "Next.js", "TypeScript", "TailwindCSS", "Python", "Pandas"],
