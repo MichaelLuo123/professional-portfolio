@@ -81,12 +81,12 @@ export const DATA = {
       summary:
         "Jiahe Qin and I studied how listeners hear emotion in synthetic speech, with guidance from Zhishang Luo. Listeners rated expressive delivery with neutral words 0.91 points higher than emotional words read in a neutral voice.",
       contribution:
-        "I built a Python pipeline to link Qualtrics responses to 43 acoustic features from 32 clips. The April 2026 analysis covered 489 ratings from 102 listeners.",
+        "I built a Python pipeline to link Qualtrics responses to 43 acoustic features from 32 clips.",
       detailsLabel: "Study design and evaluation",
       details: [
-        "We varied tone and wording independently in clips generated with ElevenLabs and Amazon Polly. The parser retained 465 ratings from 93 complete surveys and 24 ratings from nine partial surveys. We fit mixed-effects models with a separate intercept for each listener to account for repeated ratings.",
+        "We varied tone and wording independently in clips generated with ElevenLabs and Amazon Polly. The April 2026 analysis included both complete and partial surveys. We fit mixed-effects models with a separate intercept for each listener to account for repeated ratings.",
         "I used librosa to measure pitch, energy and spectral features, then tested whether they could predict which of seven emotions a listener would report.",
-        "XGBoost correctly predicted 80 of 130 responses (61.5%) from listeners held out of training. Predicting each clip’s most common training label did equally well. The same clips appeared in both sets, so performance on new clips remains an open question.",
+        "XGBoost achieved 61.5% accuracy on responses from listeners held out of training. Predicting each clip’s most common training label did equally well. The same clips appeared in both sets, so performance on new clips remains an open question.",
       ],
       poster: {
         title: "Disentangling Emotional and Linguistic Cues in AI-Generated Voice",
