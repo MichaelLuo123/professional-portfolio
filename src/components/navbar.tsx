@@ -1,54 +1,88 @@
-import { Dock, DockIcon } from "@/components/magicui/dock";
+"use client";
+
 import { ModeToggle } from "@/components/mode-toggle";
-import { buttonVariants } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
-import { DATA} from "@/data/resume";
-import { cn } from "@/lib/utils";
+import { DATA } from "@/data/resume";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+
+const sections = ["Research", "Projects", "Experience", "Education", "Skills"];
 
 export default function Navbar() {
+  const [open, setOpen] = useState(false);
+  const button = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    function dismiss(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setOpen(false);
+        button.current?.focus();
+      }
+    }
+    document.addEventListener("keydown", dismiss);
+    return () => document.removeEventListener("keydown", dismiss);
+  }, [open]);
+
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 mx-auto mb-4 flex origin-bottom h-full max-h-14">
-      <div className="fixed bottom-0 inset-x-0 h-16 w-full bg-background to-transparent backdrop-blur-lg [-webkit-mask-image:linear-gradient(to_top,black,transparent)] dark:bg-background"></div>
-      <Dock className="z-50 pointer-events-auto relative mx-auto flex min-h-full h-full items-center px-1 bg-background [box-shadow:0_0_0_1px_rgba(0,0,0,.03),0_2px_4px_rgba(0,0,0,.05),0_12px_24px_rgba(0,0,0,.05)] transform-gpu dark:[border:1px_solid_rgba(255,255,255,.1)] dark:[box-shadow:0_-20px_80px_-20px_#ffffff1f_inset] ">
-        {DATA.navbar.map((item) => (
-          <DockIcon key={item.href}>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <Link
-                  href={item.href}
-                  className={cn(
-                    buttonVariants({ variant: "ghost", size: "icon" }),
-                    "size-12"
-                  )}
-                >
-                  <item.icon className="size-4" />
-                </Link>
-              </TooltipTrigger>
-              <TooltipContent>
-                <p>{item.label}</p>
-              </TooltipContent>
-            </Tooltip>
-          </DockIcon>
-        ))}
-        <Separator orientation="vertical" className="h-full" />
-        <Separator orientation="vertical" className="h-full py-2" />
-        <DockIcon>
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <ModeToggle />
-            </TooltipTrigger>
-            <TooltipContent>
-              <p>Theme</p>
-            </TooltipContent>
-          </Tooltip>
-        </DockIcon>
-      </Dock>
-    </div>
+    <header className="sticky top-0 z-20 border-b bg-background/95 backdrop-blur-md print:hidden">
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
+      <nav
+        aria-label="Main"
+        className="page-width relative flex h-16 items-center justify-between gap-3 sm:h-[72px]"
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+        }}
+      >
+        <Link
+          className="grid size-9 place-items-center rounded-[10px] bg-foreground text-[17px] font-bold tracking-[-.065em] text-background"
+          href="/#top"
+          aria-label="Michael Luo, home"
+          onClick={() => setOpen(false)}
+        >
+          ML
+        </Link>
+        <div className="ml-auto flex items-center gap-2 md:order-last md:ml-0 md:gap-4">
+          <ModeToggle />
+          <a
+            href={DATA.resume}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="resume-link"
+            onClick={() => setOpen(false)}
+          >
+            Résumé <ArrowUpRight aria-hidden="true" size={16} />
+            <span className="sr-only"> (PDF, opens in a new tab)</span>
+          </a>
+          <button
+            ref={button}
+            type="button"
+            className="grid size-10 place-items-center rounded-md hover:bg-muted md:hidden"
+            aria-expanded={open}
+            aria-controls="sections"
+            aria-label={open ? "Close navigation" : "Open navigation"}
+            onClick={() => setOpen(!open)}
+          >
+            {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+          </button>
+        </div>
+        <div id="sections" className={`section-links ${open ? "flex" : "hidden md:flex"}`}>
+          {sections.map((label) => (
+            <a key={label} href={`/#${label.toLowerCase()}`} onClick={() => setOpen(false)}>
+              {label}
+            </a>
+          ))}
+        </div>
+      </nav>
+      {open && (
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 top-full -z-10 h-screen bg-black/10 md:hidden"
+          onClick={() => setOpen(false)}
+        />
+      )}
+    </header>
   );
 }

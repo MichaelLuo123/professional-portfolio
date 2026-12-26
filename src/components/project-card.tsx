@@ -1,49 +1,22 @@
-import { Badge } from "@/components/ui/badge";
-import {
-  Card,
-  CardContent,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { cn } from "@/lib/utils";
-import Image from "next/image";
-import Link from "next/link";
-import Markdown from "react-markdown";
+import { DATA } from "@/data/resume";
+import { EvidenceLinks, StudyDetails } from "./evidence";
+import { Screenshots } from "./screenshots";
 
-interface Props {
-  title: string;
-  href?: string;
-  description: string;
-  dates: string;
-  tags: readonly string[];
-  link?: string;
-}
-
-export function ProjectCard({ title, href, description, dates, tags }: Props) {
+export function ProjectCard({ project }: { project: (typeof DATA.projects)[number] }) {
   return (
-    <Card>
-      <CardHeader className="flex flex-col gap-2">
-        <CardTitle className="text-lg font-bold">
-          {href ? (
-            <Link href={href} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">
-              {title}
-            </Link>
-          ) : (
-            title
-          )}
-        </CardTitle>
-      </CardHeader>
-      <CardContent className="flex-1">
-        <Markdown className="prose prose-sm dark:prose-invert max-w-none">
-          {description}
-        </Markdown>
-      </CardContent>
-      <CardFooter className="flex flex-wrap gap-2">
-        {tags?.map((tag) => (
-          <Badge key={tag}>{tag}</Badge>
-        ))}
-      </CardFooter>
-    </Card>
+    <article id={project.id} className="flex flex-col overflow-hidden rounded-2xl border">
+      <Screenshots title={project.name} images={project.screenshots} thumbnail />
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
+        <h3>{project.name}</h3>
+        <p className="role">{project.subtitle}</p>
+        <p className="body-copy mt-4">{project.description}</p>
+        <p className="mt-4 text-[15px] font-semibold">{project.result}</p>
+        <p className="body-copy mt-1">{project.evaluation}</p>
+        <div className="mt-auto pt-3">
+          <StudyDetails {...project} />
+          <EvidenceLinks {...project} title={project.name} />
+        </div>
+      </div>
+    </article>
   );
 }

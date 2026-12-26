@@ -1,47 +1,35 @@
-<div align="center">
-<img alt="Portfolio" src="https://github.com/dillionverma/portfolio/assets/16860528/57ffca81-3f0a-4425-b31d-094f61725455" width="90%">
-</div>
+# Michael Luo’s portfolio
 
-# Portfolio [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fdillionverma%2Fportfolio)
+A single-page portfolio built with Next.js, TypeScript and Tailwind CSS.
 
-Built with next.js, [shadcn/ui](https://ui.shadcn.com/), and [magic ui](https://magicui.design/), deployed on Vercel.
+## Local preview
 
-# Features
+Use Node.js 22 and pnpm. Run `pnpm install --frozen-lockfile`, then
+`pnpm dev --hostname 127.0.0.1`. Open the local address printed by Next.js.
 
-- Setup only takes a few minutes by editing the [single config file](./src/data/resume.tsx)
-- Built using Next.js 14, React, Typescript, Shadcn/UI, TailwindCSS, Framer Motion, Magic UI
-- Includes a blog
-- Responsive for different devices
-- Optimized for Next.js and Vercel
+Run `pnpm lint` and `pnpm build` before reviewing the production version
+with `pnpm start --hostname 127.0.0.1`.
 
-# Getting Started Locally
+## Updating the portfolio
 
-1. Clone this repository to your local machine:
+- [Portfolio data](src/data/resume.ts) holds the study results, project links,
+  experience, degree information, contact details and skills.
+- The header and download link share the [public résumé](public/Resume_Michael_Luo.pdf).
+  When replacing it, check that the GPA, graduation date and project status match the site.
+- The site serves Inter locally. The research charts use the values and scales
+  in the data file. The contour graphic in the header is decorative.
+- [Project screenshots](public/projects) show the public SwipeNet demo, the
+  simplified DroppingCalc demo and the local Court Logic interface. Keep NBA
+  records out of the site and any screenshots. Link only to the public code
+  and aggregate benchmarks for Court Logic.
+- The HDSI means use the April 2026 export with partial responses included.
+  The 93 completed surveys contributed 465 ratings. Nine partial surveys
+  contributed 24 more. Recheck the sample size before updating the figures.
+- The full-size [HDSI research poster](public/projects/HDSI_Research_Poster.png)
+  matches [the version in the research repository](https://github.com/MichaelLuo123/ai-voice-emotion-study/blob/main/HDSI_Research_Poster.png).
+  The site generates its thumbnail from that same file.
+- The blog redirects to the homepage until the first Markdown post is added.
+  [Example front matter](content/hello-world.mdx.example) is available for reference.
 
-   ```bash
-   git clone https://github.com/dillionverma/portfolio
-   ```
-
-2. Move to the cloned directory
-
-   ```bash
-   cd portfolio
-   ```
-
-3. Install dependencies:
-
-   ```bash
-   pnpm install
-   ```
-
-4. Start the local Server:
-
-   ```bash
-   pnpm dev
-   ```
-
-5. Open the [Config file](./src/data/resume.tsx) and make changes
-
-# License
-
-Licensed under the [MIT license](https://github.com/dillionverma/portfolio/blob/main/LICENSE.md).
+Adapted from [Dillion Verma’s portfolio](https://github.com/dillionverma/portfolio)
+under the [MIT license](LICENSE).
